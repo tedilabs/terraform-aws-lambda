@@ -144,11 +144,12 @@ variable "logging" {
     error_message = "Valid values for `log_level` are `ALL`, `ERROR`, `FATAL`."
   }
   validation {
-    condition = anytrue([
-      var.logging.enabled == false,
-      var.logging.enabled && !endswith(var.logging.cloudwatch.log_group, ":*")
-    ])
-    error_message = "Log Group ARN must not be provided with ':*' suffix."
+    condition = !var.logging.enabled || try(
+      provider::aws::arn_parse(var.logging.cloudwatch.log_group).service == "logs" &&
+      can(regex("^log-group:[^:]+$", provider::aws::arn_parse(var.logging.cloudwatch.log_group).resource)),
+      false,
+    )
+    error_message = "When logging is enabled, `cloudwatch.log_group` must be a CloudWatch Log Group ARN without the ':*' suffix."
   }
 }
 
