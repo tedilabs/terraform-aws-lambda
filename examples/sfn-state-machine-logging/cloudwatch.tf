@@ -3,8 +3,8 @@
 ###################################################
 
 module "log_group" {
-  source  = "tedilabs/observability/aws//modules/cloudwatch-log-group"
-  version = "~> 0.2.0"
+  source  = "tedilabs/cloudwatch/aws//modules/log-group"
+  version = "~> 0.4.0"
 
   name = "/aws/vendedlogs/states/hello-world"
 
