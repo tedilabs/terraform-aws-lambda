@@ -19,10 +19,10 @@ data "aws_iam_role" "custom" {
 ###################################################
 
 module "role" {
-  count = !local.custom_iam_role_enabled ? 1 : 0
-
   source  = "tedilabs/account/aws//modules/iam-role"
   version = "~> 0.35.0"
+
+  count = !local.custom_iam_role_enabled ? 1 : 0
 
   name        = "aws-sfn-state-machine-${local.metadata.name}"
   path        = "/"
