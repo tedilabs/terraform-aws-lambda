@@ -20,7 +20,7 @@ data "aws_iam_role" "custom" {
 
 module "role" {
   source  = "tedilabs/account/aws//modules/iam-role"
-  version = "~> 0.35.0"
+  version = "~> 0.37.0"
 
   count = !local.custom_iam_role_enabled ? 1 : 0
 
